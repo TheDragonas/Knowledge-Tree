@@ -125,4 +125,4 @@ Ein Addon ist eine einzelne `.js`-Datei mit `KnowledgeTree.register({ … })`.
 
 ## Lizenz
 
-Keine Lizenzdatei. © 2026 TheDragonas (laut Versionsangaben der EXE) – alle Rechte vorbehalten.
+Keine Lizenzdatei. © 2026 TheDragonas – alle Rechte vorbehalten.
