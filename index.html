@@ -36028,11 +36028,14 @@ if(!f||!r)return;
 e.preventDefault();
 const B=this.box.getBoundingClientRect(),x0=e.clientX,y0=e.clientY,fx=f.x,fy=f.y;
 let moved=false,mark=null,target=null;
+const raus=!this._fs&&Fenster.geht()&&!Fenster.gast;
+const aussen=(ev)=>ev.clientX<0||ev.clientY<0||ev.clientX>=innerWidth||ev.clientY>=innerHeight;
 if(f.max){delete f.max;}
 const move=(ev)=>{
 const dx=ev.clientX-x0,dy=ev.clientY-y0;
 if(!moved&&Math.hypot(dx,dy)<5)return;
 if(!moved){moved=true;r.wrap.classList.add('pf-moving');}
+if(raus)document.body.classList.toggle('kt-pull',aussen(ev)||Math.min(ev.clientX,ev.clientY,innerWidth-ev.clientX,innerHeight-ev.clientY)<36);
 f.x=clamp(fx+dx/B.width,-f.w+80/B.width,1-80/B.width);
 f.y=clamp(fy+dy/B.height,0,1-28/B.height);
 this.placeFloat(r.wrap,f,(this.S.floats||[]).indexOf(f));
@@ -36042,12 +36045,14 @@ target=this.dockTarget(ev.clientX,ev.clientY,'window',id);
 r.wrap.style.pointerEvents='';
 mark=this.showDock(target);
 };
-const up=()=>{
+const up=(ev)=>{
 removeEventListener('pointermove',move,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);
 if(mark)mark.remove();
 r.wrap.classList.remove('pf-moving');
+document.body.classList.remove('kt-pull');
 if(!moved)return;
 this._dragged=true;setTimeout(()=>{this._dragged=false;},0);
+if(raus&&ev&&aussen(ev)){Fenster.ziel('',[...f.pane.tabs],ev.screenX,ev.screenY,false,()=>this.closePane(id));return;}
 if(target&&target.kind!=='none'){this.dockFloat(id,target);return;}
 UiState.saveSoon();Canvas.layoutSoon&&Canvas.layoutSoon();
 };
@@ -39459,6 +39464,7 @@ this.wins.delete(g);
 }
 const pipOpen=[...this.wins.entries()].find(([,w])=>w.pip&&!w.pip.closed);
 if(pipOpen){this.post({t:'dazu',g:pipOpen[0],pids,neben:true});return true;}
+let why='';
 if(window.documentPictureInPicture&&!this.gast){
 try{
 const pip=await documentPictureInPicture.requestWindow({width:W,height:H});
@@ -39473,12 +39479,12 @@ pip.document.title='KnowledgeTree';
 pip.document.body.append(f);
 pip.addEventListener('pagehide',()=>{if(this.wins.get(g)&&this.wins.get(g).pip===pip)this.wins.delete(g);});
 return true;
-}catch(e){console.warn('[Fenster] Bild im Bild:',e);}
+}catch(e){console.warn('[Fenster] Bild im Bild:',e);why=e&&e.message;}
 }
 const p=Panes.active();
 const i=p?p.tabs.indexOf(pids[0]):-1;
-if(i>=0)Panes.detach(p.id,i);
-else UI.toast('Bild im Bild gibt es in diesem Browser nicht (Chrome, Edge, Opera, Firefox ab 151)',3000);
+if(i>=0&&!Panes.floatOf(p.id))Panes.detach(p.id,i);
+UI.toast(why?'Der Browser hat Bild im Bild abgelehnt ('+why+') – Fenster bleibt im Programm':'Bild im Bild gibt es in diesem Browser nicht (Chrome, Edge, Opera ab 102, Firefox ab 151) – Fenster bleibt im Programm',6000);
 return false;
 },
 ziehen(ev,tab,ghost){
