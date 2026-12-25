@@ -18164,6 +18164,7 @@ panel.addEventListener('contextmenu',(e)=>{
 const b=e.target.closest&&e.target.closest('[data-cmd]');
 if(!b||e.target.closest('input'))return;
 e.preventDefault();
+if(b.dataset.addin)return;
 const cmd=b.dataset.cmd,arg=b.dataset.arg!==undefined?JSON.parse(b.dataset.arg):undefined;
 const title=(b.title||b.textContent||cmd).split(/ – | \(/)[0].trim();
 const i=this.qatHas(cmd,arg);
@@ -34928,14 +34929,13 @@ const all=typeof Plugins!=='undefined'?Plugins.all().filter(a=>!a.broken):[];
 const checks=all.map(a=>{
 const c=B.check('addinToggle',a.name,`${a.name}${a.version?' '+a.version:''} (${Plugins.SOURCE[a.source]})${a.desc?' – '+a.desc:''}${a.err?' · Fehler: '+a.err:''} · Häkchen = eingeschaltet`,a.id);
 c.dataset.addin=a.id;
-c.addEventListener('contextmenu',(e)=>{e.preventDefault();e.stopPropagation();Plugins.ctxMenu(a.id,e.clientX,e.clientY);});
 if(a.err)c.classList.add('bad');
 return c;
 });
 const grid=el('div',{class:'ai-checks'},...(checks.length?checks:[el('div',{class:'hintcard',html:'Noch keine Addons'})]));
 out.push(B.group('Ein / aus',grid));
 out.push(B.group('Verwalten',B.big('addinAdd','Addon hinzufügen','plus',Backend.addinFolder?'JavaScript-Datei wählen – wird in den Ordner „Addons“ neben dem Programm kopiert und eingeschaltet':'JavaScript-Datei wählen – wird im Speicher abgelegt und eingeschaltet'),
-B.big('addins','Verwalten','puzzle','Alle Addons mit Herkunft, Inhalt und Fehlern; deinstallieren (auch: Rechtsklick auf ein Addon)'),
+B.big('addins','Verwalten','puzzle','Alle Addons mit Herkunft, Inhalt und Fehlern; deinstallieren'),
 B.col(...(Backend.addinFolder?[B.small('addinFolder','Ordner öffnen','folder','Ordner „Addons“ neben KnowledgeTree.exe: *.js-Dateien darin werden beim Start geladen (ausser mit „_“ am Anfang)')]:[]),
 B.small('addinReload','Neu laden','restore',Backend.addinFolder?'Addons-Ordner neu einlesen (nach Änderungen an einer Datei)':'Addons neu laden'))));
 out.push(B.group('Eigene Addons',B.big('addinGuide','Anleitung','help','Wie man mit einer KI ein eigenes Addon erstellt – Schritt für Schritt'),
@@ -38606,15 +38606,6 @@ this.failed.delete(id);
 UiState.saveSoon();
 this.changed();
 },
-ctxMenu(id,x,y){
-const a=this.all().find(v=>v.id===id);
-if(!a)return;
-UI.menu([{head:a.name},
-{label:a.on&&a.active?'Ausschalten':'Einschalten',icon:'puzzle',disabled:!!a.broken||Store.readOnly,action:()=>this.toggle(id)},
-{label:'Speicherort …',icon:'folder',action:()=>this.where(id)},
-'-',
-{label:'Deinstallieren …',icon:'trash',danger:true,disabled:a.source==='eingebaut'||Store.readOnly,action:()=>this.uninstall(id)}],x,y);
-},
 async uninstall(id){
 const a=this.all().find(v=>v.id===id);
 if(!a||a.source==='eingebaut')return false;
@@ -38652,7 +38643,7 @@ list.append(row);
 }
 if(!all.length)list.append(el('p',{class:'ai-empty',text:'Noch keine Addons.'}));
 const b=(t,cls,fn)=>{const x=el('button',{class:'btn '+cls,type:'button',text:t});x.addEventListener('click',fn);return x;};
-dlg.append(list,el('p',{class:'bs-note',text:'Browser lassen eine Website diesen Ort nicht selbst öffnen – darum hier der Weg. Deinstallieren: Rechtsklick auf das Addon im Register „Addons“ oder „Verwalten“.'}),
+dlg.append(list,el('p',{class:'bs-note',text:'Browser lassen eine Website diesen Ort nicht selbst öffnen – darum hier der Weg. Deinstallieren: Register „Addons“ → „Verwalten“.'}),
 el('div',{class:'dlg-btns'},...(desk?[b('Ordner öffnen','',()=>this.openFolder())]:[]),el('span',{class:'grow'}),b('Schliessen','',()=>close())));
 },{wide:true});
 },
