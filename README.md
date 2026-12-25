@@ -4,7 +4,7 @@ Ein Notizprogramm im Stil von OneNote – Notizbücher, Abschnitte und Seiten mi
 und Zeichnungen – ergänzt um Seitenlinks, Tags und ein Wissensnetz. Dazu Office-Seiten, die Word-, Excel- und
 PowerPoint-Dateien ohne Microsoft Office öffnen und bearbeiten. Erweiterbar über Addons.
 
-Version **2.02** · by TheDragonas · läuft als Windows-Programm oder als einzelne Webseite im Browser.
+By TheDragonas · läuft als Windows-Programm oder als einzelne Webseite im Browser.
 
 ## Funktionen
 
