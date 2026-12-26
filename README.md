@@ -6,6 +6,8 @@ PowerPoint-Dateien ohne Microsoft Office öffnen und bearbeiten. Erweiterbar üb
 
 By TheDragonas · läuft als Windows-Programm oder als einzelne Webseite im Browser.
 
+https://thedragonas.github.io/Knowledge-Tree/
+
 ## Funktionen
 
 - **Notizbuch wie OneNote:** Notizbücher → Abschnittsgruppen → Abschnitte → Seiten und Unterseiten; Klick auf freie
@@ -125,4 +127,4 @@ Ein Addon ist eine einzelne `.js`-Datei mit `KnowledgeTree.register({ … })`.
 
 ## Lizenz
 
-Keine Lizenzdatei. © 2026 TheDragonas – alle Rechte vorbehalten.
+© 2026 TheDragonas – alle Rechte vorbehalten.
