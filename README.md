@@ -55,7 +55,7 @@ nur für Tests: `--nowindow`, `--port`, `--dir`, `--token`.
 
 ### Im Browser
 
-https://thedragonas.github.io/Knowledge-Tree/ öffnen – oder `dist/index.html` selbst irgendwo ablegen. Alles steckt in
+Öffnen – oder `dist/index.html` selbst irgendwo ablegen. Alles steckt in
 dieser einen Datei; gespeichert wird im Browser (IndexedDB). Neue Seite dort mit **Alt+N** (Strg+N gehört dem Browser).
 
 ### Veröffentlichen
