@@ -140,17 +140,19 @@ Ein Addon ist eine einzelne `.js`-Datei mit `KnowledgeTree.register({ … })`.
 
 ## Lizenz
 
-© 2026 TheDragonas – alle Rechte vorbehalten. Gilt für alles an KnowledgeTree ausser den fremden Teilen unten.
+© 2026 TheDragonas – alle Rechte vorbehalten.
 
-1. **Urheberrecht:** KnowledgeTree – Quellcode, Programm (KnowledgeTree.exe), Webseite (index.html), Addons, Texte, Symbole und Gestaltung – ist urheberrechtlich geschützt. Alle Rechte liegen bei TheDragonas und sind vorbehalten. Ausgenommen sind nur die unten genannten fremden Teile; für sie gelten allein ihre eigenen Lizenzen.
+### Rechte und Haftung
 
-2. **Erlaubt:** das Programm und die Webseite in der veröffentlichten Form für eigene, private Zwecke zu benutzen. Ausserdem das, was die GitHub-Nutzungsbedingungen bei öffentlichen Repositories jedem erlauben (ansehen und auf GitHub forken). Darüber hinaus wird keine Lizenz erteilt.
+Gilt für alles an KnowledgeTree ausser den fremden Teilen. Die vollständigen und massgebenden Bedingungen stehen in [LICENSE-KnowledgeTree.txt](LICENSE-KnowledgeTree.txt). Wer KnowledgeTree herunterlädt oder benutzt, stimmt ihnen zu.
 
-3. **Verboten ohne vorherige schriftliche Erlaubnis von TheDragonas:** den Code oder Teile davon zu kopieren, weiterzugeben, zu veröffentlichen, zu verkaufen, zu verändern, in eigene Werke zu übernehmen oder auf andere Weise weiterzuverwenden, sowie das Programm unter eigenem oder anderem Namen zu verbreiten.
-
-4. **Keine Gewähr:** KnowledgeTree wird so bereitgestellt, wie es ist – ohne jede Gewähr für Fehlerfreiheit, Verfügbarkeit, Datensicherheit oder Eignung für einen bestimmten Zweck. Die Nutzung erfolgt auf eigene Gefahr. Regelmässige Backups der eigenen Daten liegen in der Verantwortung der Nutzer.
-
-5. **Haftungsausschluss:** Soweit gesetzlich zulässig, haftet TheDragonas nicht für Schäden jeder Art, die aus der Nutzung oder der Unmöglichkeit der Nutzung von KnowledgeTree oder von Addons entstehen, insbesondere nicht für Datenverlust, entgangenen Gewinn, Betriebsunterbrüche oder Folgeschäden. Unberührt bleibt nur die Haftung, die das Gesetz nicht ausschliessen lässt (etwa für Absicht und grobe Fahrlässigkeit).
+1. **Urheberrecht:** KnowledgeTree – Quellcode, Programm (KnowledgeTree.exe), Webseite (index.html), die von TheDragonas veröffentlichten Addons, Texte, Symbole und Gestaltung – ist nach dem schweizerischen Urheberrechtsgesetz (URG, SR 231.1) geschützt. Alle Rechte liegen bei TheDragonas und sind vorbehalten. KnowledgeTree ist keine Open-Source-Software. Ausgenommen sind nur fremde Teile; für sie gelten allein ihre eigenen Lizenzen.
+2. **Erlaubt:** das Programm und die Webseite in der veröffentlichten, unveränderten Form für eigene, private Zwecke zu benutzen und auf die offizielle Seite zu verlinken. Soweit Teile in einem öffentlichen GitHub-Repository liegen, ausserdem das, was die GitHub-Nutzungsbedingungen dort jedem erlauben (ansehen und auf GitHub forken). Zwingende gesetzliche Rechte bleiben vorbehalten. Darüber hinaus wird keine Lizenz erteilt.
+3. **Verboten ohne vorherige schriftliche Erlaubnis von TheDragonas:** KnowledgeTree, den Code oder Teile davon zu kopieren, weiterzugeben, zu veröffentlichen, zu verkaufen, zu verändern, zurückzuentwickeln, in andere Werke zu übernehmen, auf andere Weise weiterzuverwenden, geschäftlich zu nutzen oder unter eigenem oder anderem Namen zu verbreiten.
+4. **Verstösse:** Das Nutzungsrecht erlischt sofort. TheDragonas behält sich vor, zivil- und strafrechtlich vorzugehen (Art. 62, 63 und 67 URG), insbesondere auf Unterlassung und Schadenersatz.
+5. **Keine Gewähr:** KnowledgeTree wird kostenlos und so bereitgestellt, wie es ist – ohne jede Gewähr für Fehlerfreiheit, Verfügbarkeit, Datensicherheit oder Eignung für einen bestimmten Zweck. Die Nutzung erfolgt auf eigene Gefahr. Regelmässige Backups der eigenen Daten liegen in der Verantwortung der Nutzer.
+6. **Haftungsausschluss:** Soweit gesetzlich zulässig, haftet TheDragonas nicht für Schäden jeder Art, die aus der Nutzung oder der Unmöglichkeit der Nutzung von KnowledgeTree oder von Addons entstehen, insbesondere nicht für Datenverlust, Schäden an Geräten, entgangenen Gewinn, Betriebsunterbrüche oder Folgeschäden. Unberührt bleibt nur die Haftung, die sich gesetzlich nicht ausschliessen lässt (etwa für Absicht und grobe Fahrlässigkeit).
+7. **Recht und Anfragen:** Es gilt schweizerisches Recht. Anfragen für eine Erlaubnis an TheDragonas über [GitHub](https://github.com/TheDragonas).
 
 ### Fremde Teile
 
